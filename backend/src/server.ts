@@ -21,7 +21,12 @@ async function bootstrap(): Promise<void> {
   app.use(express.json());
 
   app.use('/api', apiRouter);
-
+  app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Your server is up and running....'
+  });
+});
   app.listen(env.PORT, () => {
     console.log(`WinterOps backend listening on http://localhost:${env.PORT}`);
   });
